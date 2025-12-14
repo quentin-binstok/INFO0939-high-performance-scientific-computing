@@ -39,6 +39,11 @@ clean_all:
 	make -j$(nproc) -C reference clean
 	make -j$(nproc) -C stability clean
 	make -j$(nproc) -C mpi clean
+	make -j$(nproc) -C gpu clean
 # 	make -j$(nproc) -C cache clean
 # 	make -j$(nproc) -C openmp clean
-# 	make -j$(nproc) -C gpu clean
+
+
+# hardcoded temporary
+gpumemcheck:
+	/usr/local/cuda/bin/compute-sanitizer --tool memcheck --leak-check full --print-limit 2  ./hpc_project 1
