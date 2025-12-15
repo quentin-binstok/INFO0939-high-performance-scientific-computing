@@ -7,26 +7,23 @@ int init_data(struct data *data, const char *name, int nx, int ny, double dx,
   data->ny = ny;
   data->dx = dx;
   data->dy = dy;
-  cudaError_t err=cudaMalloc(&(data->values),nx*ny*sizeof(double));
+  cudaError_t err = cudaMalloc(&(data->values), nx * ny * sizeof(double));
   if (err != cudaSuccess) {
     printf("Error: Could not allocate data\n");
     return 1;
   }
-  // allocation per bytes 
-  // must create a kern for allocation not in byte 
-  if( val== 0.){
-    err = cudaMemset(data->values,0,nx*ny*sizeof(double));
+  // allocation per bytes
+  // must create a kern for allocation not in byte
+  if (val == 0.) {
+    err = cudaMemset(data->values, 0, nx * ny * sizeof(double));
     return 0;
-    }
-  else {
+  } else {
     printf("Error: Could not allocate data\n");
     return 1;
   }
 }
 
-void free_data(struct data *data) { 
-  cudaFree(data->values);
-}
+void free_data(struct data *data) { cudaFree(data->values); }
 
 int write_data_vtk(struct data *data, int step, int rank) {
   char out[512];
